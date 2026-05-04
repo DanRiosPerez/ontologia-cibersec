@@ -1,0 +1,440 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/usuariocc10/ontologies/2026/3/ciberseguridad"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/usuariocc10/ontologies/2026/3/ciberseguridad">
+    <Prefix name="" IRI="http://www.semanticweb.org/usuariocc10/ontologies/2026/3/ciberseguridad/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="#Activo"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Amenaza"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Antivirus"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Autenticacion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Backups"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Base_de_datos"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Computadora"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Control"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#DDoS"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Inputs"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Malware"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Phishing"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Politica"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Sanitizacion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Seguridad"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Servidor"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Usuarios"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Validacion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Verificacion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Vulnerabilidad"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#afecta"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#afectado_por"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#mitiga"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#mitigado_por"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#requerido_por"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#requiere"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#criticidad"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#fechaDeteccion"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#nivelDeRiesgo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#antivirus_desactualizados"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ataque_ddos"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#backups_periodicos"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#base_datos_ventas"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#computadora_usuario1"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#firewall_cisco"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#inputs_debiles"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#phishing_empresarial"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#sanitizar_inputs"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#servidor_correo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#usuario_sn_capacitacion"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#validar_entradas"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#verificar_identidad"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#virus"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#2FA"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#Activo"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#afectado_por"/>
+            <Class IRI="#Amenaza"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Amenaza"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#afecta"/>
+            <Class IRI="#Activo"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Amenaza"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#mitigado_por"/>
+            <Class IRI="#Control"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Antivirus"/>
+        <Class IRI="#Vulnerabilidad"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Autenticacion"/>
+        <Class IRI="#Control"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Backups"/>
+        <Class IRI="#Politica"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Base_de_datos"/>
+        <Class IRI="#Activo"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Computadora"/>
+        <Class IRI="#Activo"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Control"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#mitiga"/>
+            <Class IRI="#Amenaza"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Control"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#requerido_por"/>
+            <Class IRI="#Politica"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#DDoS"/>
+        <Class IRI="#Amenaza"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Inputs"/>
+        <Class IRI="#Vulnerabilidad"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Malware"/>
+        <Class IRI="#Amenaza"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Phishing"/>
+        <Class IRI="#Amenaza"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Politica"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#requiere"/>
+            <Class IRI="#Control"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Sanitizacion"/>
+        <Class IRI="#Politica"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Seguridad"/>
+        <Class IRI="#Control"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Servidor"/>
+        <Class IRI="#Activo"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Usuarios"/>
+        <Class IRI="#Vulnerabilidad"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Validacion"/>
+        <Class IRI="#Control"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Verificacion"/>
+        <Class IRI="#Politica"/>
+    </SubClassOf>
+    <ClassAssertion>
+        <Class IRI="#Antivirus"/>
+        <NamedIndividual IRI="#antivirus_desactualizados"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#DDoS"/>
+        <NamedIndividual IRI="#ataque_ddos"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Backups"/>
+        <NamedIndividual IRI="#backups_periodicos"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Base_de_datos"/>
+        <NamedIndividual IRI="#base_datos_ventas"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Computadora"/>
+        <NamedIndividual IRI="#computadora_usuario1"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Seguridad"/>
+        <NamedIndividual IRI="#firewall_cisco"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Inputs"/>
+        <NamedIndividual IRI="#inputs_debiles"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Phishing"/>
+        <NamedIndividual IRI="#phishing_empresarial"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Sanitizacion"/>
+        <NamedIndividual IRI="#sanitizar_inputs"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Servidor"/>
+        <NamedIndividual IRI="#servidor_correo"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Usuarios"/>
+        <NamedIndividual IRI="#usuario_sn_capacitacion"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Validacion"/>
+        <NamedIndividual IRI="#validar_entradas"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Verificacion"/>
+        <NamedIndividual IRI="#verificar_identidad"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Malware"/>
+        <NamedIndividual IRI="#virus"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Autenticacion"/>
+        <NamedIndividual IRI="#2FA"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#afecta"/>
+        <NamedIndividual IRI="#phishing_empresarial"/>
+        <NamedIndividual IRI="#servidor_correo"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#criticidad"/>
+        <NamedIndividual IRI="#base_datos_ventas"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#decimal">4</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#criticidad"/>
+        <NamedIndividual IRI="#computadora_usuario1"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#criticidad"/>
+        <NamedIndividual IRI="#servidor_correo"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#nivelDeRiesgo"/>
+        <NamedIndividual IRI="#virus"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+    </DataPropertyAssertion>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#afectado_por"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#mitiga"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#afecta"/>
+        <ObjectProperty IRI="#afectado_por"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#mitiga"/>
+        <ObjectProperty IRI="#mitigado_por"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#requerido_por"/>
+        <ObjectProperty IRI="#requiere"/>
+    </InverseObjectProperties>
+    <InverseFunctionalObjectProperty>
+        <ObjectProperty IRI="#afectado_por"/>
+    </InverseFunctionalObjectProperty>
+    <InverseFunctionalObjectProperty>
+        <ObjectProperty IRI="#mitigado_por"/>
+    </InverseFunctionalObjectProperty>
+    <InverseFunctionalObjectProperty>
+        <ObjectProperty IRI="#requerido_por"/>
+    </InverseFunctionalObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#afecta"/>
+        <Class IRI="#Amenaza"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#afectado_por"/>
+        <Class IRI="#Activo"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#mitiga"/>
+        <Class IRI="#Control"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#mitigado_por"/>
+        <Class IRI="#Amenaza"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#requerido_por"/>
+        <Class IRI="#Control"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#requiere"/>
+        <Class IRI="#Politica"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#afecta"/>
+        <Class IRI="#Activo"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#afectado_por"/>
+        <Class IRI="#Amenaza"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#mitiga"/>
+        <Class IRI="#Amenaza"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#mitigado_por"/>
+        <Class IRI="#Control"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#requerido_por"/>
+        <Class IRI="#Politica"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#requiere"/>
+        <Class IRI="#Control"/>
+    </ObjectPropertyRange>
+    <DataPropertyDomain>
+        <DataProperty IRI="#criticidad"/>
+        <Class IRI="#Activo"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#fechaDeteccion"/>
+        <Class IRI="#Vulnerabilidad"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#nivelDeRiesgo"/>
+        <Class IRI="#Amenaza"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#criticidad"/>
+        <Datatype abbreviatedIRI="xsd:int"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#fechaDeteccion"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#nivelDeRiesgo"/>
+        <Datatype abbreviatedIRI="xsd:int"/>
+    </DataPropertyRange>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
